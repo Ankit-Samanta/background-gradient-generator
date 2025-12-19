@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradient Generator Project</title>
+    <style>
+        body{
+            background-image: linear-gradient( to right , #d829aa, #d9799b);
+            color: azure;
+        }
+        .container{
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;flex-wrap: wrap;
+
+        }
+        #copyURcode{
+            width: 250px;
+            height: 50px;
+            border: 1px ;
+            display: flex;
+            padding: 0 6px;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 5px;
+        }
+        button{
+            border-radius: 15px;
+            padding: 5px 20px;  
+            border: none;          
+        }
+        #btn1{
+            background-color: rgb(6, 1, 147);  
+            color: white; 
+            }
+        #btn2{
+            margin-left: 20px;
+            background-color: chartreuse;
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <div class="container">
+            <div class="butt">
+                <button id="btn1">#d9799b</button>
+            <button id="btn2">#d829aa</button>
+            </div>
+            <h4 id="hedu">Click here to copy your code</h4>
+            <div id="copyURcode">
+                background-image: linear-gradient( to right , #d829aa, #d9799b)
+            </div>
+        </div>
+        <script>
+            let fstBtn = document.getElementById("btn1");
+            let secBtn = document.getElementById("btn2");
+            let myDiv = document.getElementById("copyURcode");
+            let myHedu = document.getElementById("hedu");
+               let mysCode = "#d829aa" ;
+                 let myfCode = "#d9799b" ;
+            function colorChange() {
+                 fstBtn.innerText = myfCode;
+                let myHexCode = "0123456789abcdef";
+                myfCode = "#" ;
+                for (let i = 0; i < 6; i++) {
+                    let myNum = myHexCode[Math.floor(Math.random() * 16)];
+                    myfCode = myfCode + myNum;
+                }
+                fstBtn.innerText = myfCode;
+                document.body.style.backgroundImage = `linear-gradient( to right , ${myfCode}, ${mysCode})`;
+                myDiv.innerHTML = `background-image : linear-gradient( to right , ${myfCode}, ${mysCode})`;
+            }
+            function SeccolorChange() {
+                let myHexCode = "0123456789abcdef";
+                mysCode = "#" ;
+                for (let i = 0; i < 6; i++) {
+                    let myNum = myHexCode[Math.floor(Math.random() * 16)];
+                    mysCode = mysCode + myNum;
+                }
+                secBtn.innerText = mysCode;
+                            document.body.style.backgroundImage = `linear-gradient( to right , ${myfCode}, ${mysCode})` ;
+                            myDiv.innerHTML = `background-image : linear-gradient( to right , ${myfCode}, ${mysCode})`;
+            }
+            function clickCopy () {
+                 myDiv.select;
+                 //myDiv.setSelectionRange(0, 99999); // for mobile devices
+            navigator.clipboard.writeText(myDiv.innerHTML);
+            alert("copied the text : " + myDiv.innerHTML);
+            }
+            fstBtn.addEventListener('click', colorChange);
+            secBtn.addEventListener('click', SeccolorChange);
+           myHedu.addEventListener('click', clickCopy);
+        </script>
+    </section>
+</body>
+
+</html>
